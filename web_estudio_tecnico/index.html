@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inversión en Activos - ConvertFlowStudio</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    background: linear-gradient(135deg, #0a1f44, #1e88e5);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  canvas {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    padding: 20px;
+    width: 80%;
+    max-width: 900px;
+  }
+
+  footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  /* Estilos de la tabla */
+  table {
+    width: 90%;
+    border-collapse: collapse;
+    margin-top: 50px;
+    background: #f8f9fa;
+    color: #000;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  th {
+    background: #1e88e5;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: #eaf2fb;
+  }
+
+  tr:hover {
+    background: #d4e2f8;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h1>💼 Distribución de la Inversión en Activos - ConvertFlowStudio</h1>
+<canvas id="activosChart"></canvas>
+
+<footer>Total Inversión: $10.369.424 COP</footer>
+
+<!-- TABLA DE REQUERIMIENTOS DE ACTIVOS -->
+<table>
+  <caption>3.5 Requerimientos de Activos</caption>
+  <thead>
+    <tr>
+      <th>Tipo de activo</th>
+      <th>Nombre del activo</th>
+      <th>Requisitos técnicos</th>
+      <th>Cantidad</th>
+      <th>Valor unitario</th>
+      <th>Valor total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Terrenos</td><td>N/A</td><td>-</td><td>0</td><td>$0</td><td>$0</td></tr>
+
+    <tr><td rowspan="2">Maquinaria y equipo</td><td>Servidor virtual (hosting)</td><td>Hosting VPS con 4GB RAM, 2vCPU, SSD 80GB</td><td>1</td><td>$9.424</td><td>$9.424</td></tr>
+    <tr><td>Licencia de diseño (Figma/Adobe XD)</td><td>Licencia anual</td><td>1</td><td>$300.000</td><td>$300.000</td></tr>
+
+    <tr><td rowspan="2">Equipo de comunicación y computación</td><td>Computador portátil</td><td>Procesador i7, 16GB RAM, 512GB SSD</td><td>1</td><td>$3.500.000</td><td>$3.500.000</td></tr>
+    <tr><td>Periféricos (mouse, teclado, audífonos)</td><td>Ergonómicos y profesionales</td><td>1</td><td>$400.000</td><td>$400.000</td></tr>
+
+    <tr><td rowspan="2">Muebles y enseres</td><td>Escritorio ergonómico</td><td>Espacio para trabajar</td><td>1</td><td>$600.000</td><td>$600.000</td></tr>
+    <tr><td>Silla ergonómica</td><td>Soporte lumbar ajustable</td><td>1</td><td>$800.000</td><td>$800.000</td></tr>
+
+    <tr><td rowspan="2">Herramientas - otros</td><td>Licencia dominio web (.com / .co)</td><td>Dominio anual</td><td>2</td><td>$50.000</td><td>$100.000</td></tr>
+    <tr><td>Certificado SSL</td><td>Seguridad HTTPS</td><td>2</td><td>$80.000</td><td>$160.000</td></tr>
+
+    <tr><td>Infraestructura y adecuaciones</td><td>Oficina coworking o home office</td><td>Internet fibra óptica 300MB + espacio</td><td>1</td><td>$1.200.000</td><td>$1.200.000</td></tr>
+
+    <tr><td rowspan="3">Gastos pre-operativos</td><td>Registro de marca</td><td>Inscripción en Cámara de Comercio</td><td>1</td><td>$1.000.000</td><td>$1.000.000</td></tr>
+    <tr><td>Publicidad inicial</td><td>Campañas en Meta Ads / Google Ads</td><td>1</td><td>$1.500.000</td><td>$1.500.000</td></tr>
+    <tr><td>Página web principal</td><td>Sitio web institucional</td><td>1</td><td>$800.000</td><td>$800.000</td></tr>
+
+    <tr style="background:#1e88e5;color:white;font-weight:bold;">
+      <td colspan="5" style="text-align:right;">TOTAL INVERSIÓN EN ACTIVOS</td>
+      <td>$10.369.424</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+  const ctx = document.getElementById('activosChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: [
+        'Maquinaria y equipo',
+        'Equipo de comunicación y computación',
+        'Muebles y enseres',
+        'Herramientas - otros',
+        'Infraestructura y adecuaciones',
+        'Gastos pre-operativos'
+      ],
+      datasets: [{
+        label: 'Valor total (COP)',
+        data: [309424, 3900000, 1400000, 260000, 1200000, 3300000],
+        backgroundColor: ['#42a5f5', '#66bb6a', '#ffca28', '#ef5350', '#ab47bc', '#26c6da'],
+        borderRadius: 10,
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        title: {
+          display: true,
+          text: 'Distribución de la inversión por categoría (COP)',
+          color: '#fff',
+          font: { size: 16, weight: 'bold' }
+        },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => `$${ctx.parsed.y.toLocaleString('es-CO')} COP`
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#fff' }, grid: { display: false } },
+        y: {
+          ticks: { color: '#fff', callback: (val) => '$' + val.toLocaleString('es-CO') },
+          grid: { color: 'rgba(255,255,255,0.2)' }
+        }
+      },
+      animation: { duration: 2000, easing: 'easeOutBounce' }
+    }
+  });
+</script>
+
+</body>
+</html>
